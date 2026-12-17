@@ -63,6 +63,13 @@
     .brand-title { font-size: 1.6rem; font-weight: 900; line-height: 1.1; background: linear-gradient(to left, #ffffff, #fde68a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .brand-sub { font-size: 0.72rem; color: rgba(255, 255, 255, 0.8); }
     .header-left { display: flex; align-items: center; gap: 10px; }
+    .owner-login-btn { min-height: 42px; border-radius: 12px; border: 1px solid rgba(253, 230, 138, 0.72); background: rgba(251, 191, 36, 0.16); color: #fef3c7; padding: 8px 12px; cursor: pointer; font-weight: 800; font-size: 0.82rem; backdrop-filter: blur(8px); transition: 0.2s; }
+    .owner-login-btn:hover { background: rgba(251, 191, 36, 0.28); transform: translateY(-1px); }
+    .owner-login-btn[hidden] { display: none; }
+    @media (max-width: 480px) {
+      .owner-login-btn { width: 42px; padding: 8px; font-size: 0; }
+      .owner-login-btn::before { content: "🛡️"; font-size: 1.08rem; }
+    }
     .dz-flag { width: 34px; height: 23px; border-radius: 5px; overflow: hidden; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.4); flex-shrink: 0; }
     .green-chat-btn { position: relative; width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.9); background: var(--chat-green); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(22, 163, 74, 0.55); transition: 0.22s; }
     .green-chat-btn:hover { transform: translateY(-2px) scale(1.06); background: #15803d; }
@@ -283,6 +290,7 @@
         </div>
       </div>
       <div class="header-left">
+        <button class="owner-login-btn" id="ownerHeaderLoginBtn" type="button" onclick="openModal('ownerLoginModal')">🛡️ دخول المدير</button>
         <div class="dz-flag" title="الجزائر">
           <svg viewBox="0 0 36 24" width="100%" height="100%">
             <rect x="0" y="0" width="18" height="24" fill="#006233"/>
@@ -2065,6 +2073,7 @@ alter publication supabase_realtime add table public.workers, public.groups, pub
       document.getElementById("adminModeLabel").textContent = isAdminMode ? "🔒 تسجيل خروج صاحب المشروع" : "🔐 دخول صاحب المشروع";
       document.getElementById("adminDrawerSection").hidden = !isAdminMode;
       document.getElementById("ownerMenuLoginBtn").hidden = isAdminMode;
+      document.getElementById("ownerHeaderLoginBtn").hidden = isAdminMode;
       refreshCounters();
       renderGroupsSidebar();
     }

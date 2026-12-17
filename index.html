@@ -12,6 +12,7 @@
     :root {
       --bg-page: #f1f5f9;
       --card-bg: #ffffff;
+      --surface-soft: #f8fafc;
       --text-main: #0f172a;
       --text-muted: #64748b;
       --border: #e2e8f0;
@@ -24,8 +25,18 @@
       --radius: 16px;
       --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.12);
     }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #0b1220;
+      --card-bg: #111c2e;
+      --surface-soft: #17243a;
+      --text-main: #e5edf8;
+      --text-muted: #9aabc1;
+      --border: #26364b;
+      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', Tahoma, Arial, sans-serif; }
-    body { background: var(--bg-page); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
+    body { background: var(--bg-page); color: var(--text-main); min-height: 100vh; overflow-x: hidden; transition: background-color 0.2s, color 0.2s; }
     .hero-wrapper {
       position: relative;
       background: linear-gradient(125deg, #0b132b, #1e293b, #2e1065, #1e3a5f, #4c1d3d, #0f172a);
@@ -61,9 +72,8 @@
     .hero-intro p { font-size: 0.92rem; color: rgba(241, 245, 249, 0.9); max-width: 680px; margin: 0 auto 14px; }
     .hero-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
     .stat-pill { background: rgba(255, 255, 255, 0.11); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.18); padding: 5px 14px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; color: #fde68a; }
-    .horizontal-nav { position: relative; z-index: 10; max-width: 1220px; margin: 0 auto; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
-    .horizontal-nav { display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 10px; }
-    .horizontal-nav .nav-pill { justify-content: center; min-height: 48px; }
+    .horizontal-nav { position: relative; z-index: 10; max-width: 1220px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .horizontal-nav .nav-pill { width: 100%; justify-content: center; min-height: 50px; text-align: center; }
     @media (max-width: 680px) {
       .horizontal-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .nav-pill { padding: 9px 10px; font-size: 0.82rem; }
@@ -78,6 +88,7 @@
     .nav-pill.nav-professions { background: rgba(2, 132, 199, 0.86); }
     .nav-pill:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28); }
     .nav-pill.active { outline: 2.5px solid #fde68a; box-shadow: 0 0 22px rgba(253, 230, 138, 0.45); transform: translateY(-2px); }
+    button:focus-visible, a:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
     .main-container { max-width: 1180px; margin: 24px auto 52px; padding: 0 16px; }
     .section-panel { display: none; animation: fadeUp 0.25s ease; }
     .section-panel.active { display: block; }
@@ -90,7 +101,7 @@
     .form-group label { font-size: 0.86rem; font-weight: 700; color: #334155; }
     .req-star { color: var(--danger); margin-right: 2px; }
     .opt-tag { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
-    input, select, textarea { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: #f8fafc; font-size: 0.92rem; color: var(--text-main); transition: 0.2s; outline: none; }
+    input, select, textarea { width: 100%; padding: 11px 13px; border-radius: 12px; border: 1.5px solid #cbd5e1; background: var(--surface-soft); font-size: 0.92rem; color: var(--text-main); transition: 0.2s; outline: none; }
     input:focus, select:focus, textarea:focus { border-color: var(--indigo); background: #fff; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12); }
     .input-error { border-color: var(--danger) !important; background: #fef2f2 !important; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important; }
     .alert-box { display: none; padding: 12px 15px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; margin-bottom: 14px; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -162,6 +173,7 @@
     .side-drawer.open + * { }
     .drawer-top { padding: 18px; }
     .drawer-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); margin-bottom: 14px; }
+    .drawer-menu-label { color: #94a3b8; font-size: 0.74rem; font-weight: 800; margin: 16px 2px 8px; }
     .drawer-link { width: 100%; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08); color: #e2e8f0; padding: 11px 14px; border-radius: 12px; margin-bottom: 8px; text-align: right; cursor: pointer; font-weight: 700; font-size: 0.88rem; display: flex; align-items: center; justify-content: space-between; transition: 0.2s; }
     .drawer-link:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
     .admin-drawer-section { background: rgba(2, 6, 23, 0.82); border-top: 2px solid #f59e0b; padding: 16px 18px 22px; }
@@ -198,6 +210,35 @@
     .prof-tile { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; cursor: pointer; transition: 0.2s; font-weight: 700; }
     .prof-tile:hover { background: #eef2ff; border-color: var(--indigo); transform: translateY(-2px); }
     .sql-preview { background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 12px; font-family: monospace; font-size: 0.74rem; max-height: 180px; overflow: auto; direction: ltr; text-align: left; margin-top: 10px; white-space: pre; }
+    :root[data-theme="dark"] .card,
+    :root[data-theme="dark"] .worker-card,
+    :root[data-theme="dark"] .chat-window,
+    :root[data-theme="dark"] .chat-composer,
+    :root[data-theme="dark"] .group-item,
+    :root[data-theme="dark"] .groups-sidebar,
+    :root[data-theme="dark"] .modal-box,
+    :root[data-theme="dark"] .worker-detail-box { background: var(--card-bg); color: var(--text-main); border-color: var(--border); }
+    :root[data-theme="dark"] .worker-note,
+    :root[data-theme="dark"] .chat-messages,
+    :root[data-theme="dark"] .prof-tile,
+    :root[data-theme="dark"] th,
+    :root[data-theme="dark"] .media-btn { background: var(--surface-soft); color: var(--text-main); border-color: var(--border); }
+    :root[data-theme="dark"] .group-item.active { background: #123226; }
+    :root[data-theme="dark"] .chat-tab-btn,
+    :root[data-theme="dark"] .btn-outline { background: var(--surface-soft); color: var(--text-main); border-color: var(--border); }
+    :root[data-theme="dark"] input:focus,
+    :root[data-theme="dark"] select:focus,
+    :root[data-theme="dark"] textarea:focus { background: var(--surface-soft); color: var(--text-main); }
+    :root[data-theme="dark"] .msg-bubble { background: var(--card-bg); color: var(--text-main); border-color: var(--border); }
+    :root[data-theme="dark"] .msg-bubble.me { background: #14532d; color: #ecfdf5; border-color: #166534; }
+    :root[data-theme="dark"] .form-group label,
+    :root[data-theme="dark"] .worker-phone-line,
+    :root[data-theme="dark"] th { color: var(--text-main); }
+    :root[data-theme="dark"] td,
+    :root[data-theme="dark"] .detail-row { border-color: var(--border); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body>
@@ -510,11 +551,18 @@
         <strong style="font-size:1.1rem; color:#fde68a;">القائمة الرئيسية</strong>
         <button class="btn btn-sm" style="background:rgba(255,255,255,0.12); color:#fff;" id="closeDrawerBtn">✕</button>
       </div>
+      <div class="drawer-menu-label">استكشف المنصة</div>
       <button class="drawer-link" onclick="switchSection('searchSection'); closeDrawer();">🔍 البحث عن مهني <span>←</span></button>
       <button class="drawer-link" onclick="switchSection('registerSection'); closeDrawer();">🛠️ تسجيل مهني / عامل <span>←</span></button>
       <button class="drawer-link" onclick="switchSection('projectsSection'); closeDrawer();">🏗️ الشوانط والورشات <span>←</span></button>
       <button class="drawer-link" onclick="switchSection('professionsSection'); closeDrawer();">📋 دليل المهن <span>←</span></button>
       <button class="drawer-link" onclick="switchSection('chatSection'); closeDrawer();">💬 المراسلات الخاصة <span>←</span></button>
+      <div class="drawer-menu-label">أدوات سريعة</div>
+      <button class="drawer-link" id="themeToggleBtn" type="button" aria-pressed="false">
+        <span id="themeToggleLabel">🌙 التبديل إلى الوضع الداكن</span><span>◐</span>
+      </button>
+      <button class="drawer-link" id="shareSiteBtn" type="button">🔗 مشاركة الموقع <span>←</span></button>
+      <button class="drawer-link" id="backToTopBtn" type="button">⬆️ العودة إلى الأعلى <span>←</span></button>
       <button class="drawer-link" id="ownerMenuLoginBtn" onclick="openModal('ownerLoginModal'); closeDrawer();">🔐 دخول صاحب المشروع <span>←</span></button>
     </div>
     <div class="admin-drawer-section" id="adminDrawerSection" hidden>
@@ -664,7 +712,9 @@
         <h3>🛡️ دخول صاحب المشروع</h3>
         <button class="btn btn-outline btn-sm" onclick="closeModal('ownerLoginModal')">✕</button>
       </div>
-      <p style="font-size:0.86rem;color:#64748b;margin-bottom:14px;">يسمح بالدخول للحساب الذي أنشأته في Supabase فقط.</p>
+      <p style="font-size:0.86rem;color:#64748b;margin-bottom:8px;">يُسمح فقط للحساب المعيّن بدور <bdi dir="ltr">admin</bdi> في بيانات Supabase الوصفية. لا تضع كلمة المرور في كود الموقع.</p>
+      <p style="font-size:0.78rem;color:#64748b;margin-bottom:12px;">لإعداد حسابك مرة واحدة، نفّذ في SQL Editor لدى Supabase بعد استبدال البريد:</p>
+      <code dir="ltr" style="display:block;direction:ltr;text-align:left;background:#f1f5f9;padding:9px;border-radius:9px;font-size:0.72rem;margin-bottom:14px;overflow-wrap:anywhere;">update auth.users set raw_app_meta_data = jsonb_set(coalesce(raw_app_meta_data, '{}'::jsonb), '{role}', '"admin"'::jsonb, true) where email = 'you@example.com';</code>
       <div class="form-group" style="margin-bottom:10px;">
         <label for="ownerLoginEmail">البريد الإلكتروني</label>
         <input type="email" id="ownerLoginEmail" placeholder="owner@example.com" dir="ltr" />
@@ -682,6 +732,10 @@
       <div class="modal-head">
         <h3>👥 إدارة المسجلين</h3>
         <button class="btn btn-outline btn-sm" onclick="closeModal('adminWorkersModal')">✕</button>
+      </div>
+      <div class="results-header">
+        <span class="section-desc" style="margin:0;">أداة تنظيف مؤقتة؛ لن تحذف شيئاً إلا إذا كان عدد السجلات 88 تماماً.</span>
+        <button class="btn btn-danger btn-sm" id="deleteDemoWorkersBtn" type="button">🧹 حذف السجلات التجريبية (88)</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -811,30 +865,61 @@ drop policy if exists "Allow all groups" on public.groups;
 drop policy if exists "Allow all messages" on public.group_messages;
 drop policy if exists "Allow all projects" on public.projects;
 drop policy if exists "Allow all settings" on public.app_settings;
+drop policy if exists "workers_select_public" on public.workers;
+drop policy if exists "workers_insert_validated" on public.workers;
+drop policy if exists "workers_update_auth" on public.workers;
+drop policy if exists "workers_delete_auth" on public.workers;
+drop policy if exists "workers_update_admin" on public.workers;
+drop policy if exists "workers_delete_admin" on public.workers;
+drop policy if exists "groups_select_public" on public.groups;
+drop policy if exists "groups_insert_validated" on public.groups;
+drop policy if exists "groups_update_auth" on public.groups;
+drop policy if exists "groups_delete_auth" on public.groups;
+drop policy if exists "groups_update_admin" on public.groups;
+drop policy if exists "groups_delete_admin" on public.groups;
+drop policy if exists "messages_select_public" on public.group_messages;
+drop policy if exists "messages_insert_validated" on public.group_messages;
+drop policy if exists "messages_update_auth" on public.group_messages;
+drop policy if exists "messages_delete_auth" on public.group_messages;
+drop policy if exists "messages_update_admin" on public.group_messages;
+drop policy if exists "messages_delete_admin" on public.group_messages;
+drop policy if exists "projects_select_public" on public.projects;
+drop policy if exists "projects_insert_validated" on public.projects;
+drop policy if exists "projects_update_auth" on public.projects;
+drop policy if exists "projects_delete_auth" on public.projects;
+drop policy if exists "projects_update_admin" on public.projects;
+drop policy if exists "projects_delete_admin" on public.projects;
+drop policy if exists "settings_select_public" on public.app_settings;
+drop policy if exists "settings_manage_auth" on public.app_settings;
+drop policy if exists "settings_manage_admin" on public.app_settings;
 create policy "workers_select_public" on public.workers for select using (true);
 create policy "workers_insert_validated" on public.workers for insert with check (length(trim(coalesce(wilaya, ''))) > 0 and length(trim(coalesce(profession, ''))) > 0);
-create policy "workers_update_auth" on public.workers for update using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
-create policy "workers_delete_auth" on public.workers for delete using (auth.role() = 'authenticated');
+create policy "workers_update_admin" on public.workers for update using (auth.jwt() -> 'app_metadata' ->> 'role' = 'admin') with check (auth.jwt() -> 'app_metadata' ->> 'role' = 'admin');
+create policy "workers_delete_admin" on public.workers for delete using (auth.jwt() -> 'app_metadata' ->> 'role' = 'admin');
 create policy "groups_select_public" on public.groups for select using (true);
 create policy "groups_insert_validated" on public.groups for insert with check (length(trim(coalesce(id, ''))) > 0 and length(trim(coalesce(name, ''))) > 0 and length(trim(coalesce(access_code, ''))) > 0);
-create policy "groups_update_auth" on public.groups for update using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
-create policy "groups_delete_auth" on public.groups for delete using (auth.role() = 'authenticated');
+create policy "groups_update_admin" on public.groups for update using (auth.jwt() -> 'app_metadata' ->> 'role' = 'admin') with check (auth.jwt() -> 'app_metadata' ->> 'role' = 'admin');
+create policy "groups_delete_admin" on public.groups for delete using (auth.jwt() -> 'app_metadata' ->> 'role' = 'admin');
 create policy "messages_select_public" on public.group_messages for select using (true);
 create policy "messages_insert_validated" on public.group_messages for insert with check (length(trim(coalesce(group_id, ''))) > 0 and length(trim(coalesce(sender_name, ''))) > 0);
-create policy "messages_update_auth" on public.group_messages for update using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
-create policy "messages_delete_auth" on public.group_messages for delete using (auth.role() = 'authenticated');
+create policy "messages_update_admin" on public.group_messages for update using (auth.jwt() -> 'app_metadata' ->> 'role' = 'admin') with check (auth.jwt() -> 'app_metadata' ->> 'role' = 'admin');
+create policy "messages_delete_admin" on public.group_messages for delete using (auth.jwt() -> 'app_metadata' ->> 'role' = 'admin');
 create policy "projects_select_public" on public.projects for select using (true);
 create policy "projects_insert_validated" on public.projects for insert with check (length(trim(coalesce(title, ''))) > 0 and length(trim(coalesce(wilaya, ''))) > 0);
-create policy "projects_update_auth" on public.projects for update using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
-create policy "projects_delete_auth" on public.projects for delete using (auth.role() = 'authenticated');
+create policy "projects_update_admin" on public.projects for update using (auth.jwt() -> 'app_metadata' ->> 'role' = 'admin') with check (auth.jwt() -> 'app_metadata' ->> 'role' = 'admin');
+create policy "projects_delete_admin" on public.projects for delete using (auth.jwt() -> 'app_metadata' ->> 'role' = 'admin');
 create policy "settings_select_public" on public.app_settings for select using (true);
-create policy "settings_manage_auth" on public.app_settings for all using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
+create policy "settings_manage_admin" on public.app_settings for all using (auth.jwt() -> 'app_metadata' ->> 'role' = 'admin') with check (auth.jwt() -> 'app_metadata' ->> 'role' = 'admin');
 insert into storage.buckets (id, name, public) values ('alshamel-media', 'alshamel-media', true) on conflict (id) do nothing;
 drop policy if exists "Public upload media" on storage.objects;
 drop policy if exists "Public read media" on storage.objects;
+drop policy if exists "media_select_public" on storage.objects;
+drop policy if exists "media_insert_validated" on storage.objects;
+drop policy if exists "media_delete_auth" on storage.objects;
+drop policy if exists "media_delete_admin" on storage.objects;
 create policy "media_select_public" on storage.objects for select using (bucket_id = 'alshamel-media');
 create policy "media_insert_validated" on storage.objects for insert with check (bucket_id = 'alshamel-media' and length(trim(coalesce(name, ''))) > 0);
-create policy "media_delete_auth" on storage.objects for delete using (bucket_id = 'alshamel-media' and auth.role() = 'authenticated');
+create policy "media_delete_admin" on storage.objects for delete using (bucket_id = 'alshamel-media' and auth.jwt() -> 'app_metadata' ->> 'role' = 'admin');
 alter publication supabase_realtime add table public.workers, public.groups, public.group_messages, public.projects, public.app_settings;`;
 
     const WILAYAS = [
@@ -873,6 +958,7 @@ alter publication supabase_realtime add table public.workers, public.groups, pub
     let sbConnected = false;
     let sbErrorDetail = "";
     let realtimeChannel = null;
+    let authSubscription = null;
     let workersCache = [];
     let groupsCache = [];
     let messagesByGroup = {};
@@ -902,6 +988,38 @@ alter publication supabase_realtime add table public.workers, public.groups, pub
       t.classList.add("show");
       setTimeout(() => t.classList.remove("show"), 2800);
     }
+    function setTheme(theme) {
+      const isDark = theme === "dark";
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      const button = document.getElementById("themeToggleBtn");
+      const label = document.getElementById("themeToggleLabel");
+      button.setAttribute("aria-pressed", String(isDark));
+      label.textContent = isDark ? "☀️ التبديل إلى الوضع الفاتح" : "🌙 التبديل إلى الوضع الداكن";
+      localStorage.setItem("alshamel_theme", isDark ? "dark" : "light");
+    }
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+    document.getElementById("shareSiteBtn").addEventListener("click", async () => {
+      const shareData = { title: document.title, text: "اكتشف منصة الشامل للمهن والخدمات في الجزائر", url: location.href };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(location.href);
+          showToast("تم نسخ رابط الموقع لمشاركته");
+        } else {
+          showToast("المشاركة غير مدعومة في هذا المتصفح");
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") showToast("تعذرت مشاركة رابط الموقع");
+      }
+      closeDrawer();
+    });
+    document.getElementById("backToTopBtn").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      closeDrawer();
+    });
     function formatTime(iso) {
       const d = iso ? new Date(iso) : new Date();
       return d.getHours().toString().padStart(2, "0") + ":" + d.getMinutes().toString().padStart(2, "0");
@@ -924,6 +1042,12 @@ alter publication supabase_realtime add table public.workers, public.groups, pub
       }
       try {
         sbClient = window.supabase.createClient(url, key);
+        authSubscription?.unsubscribe();
+        const { data: authListener } = sbClient.auth.onAuthStateChange((_event, session) => {
+          isAdminMode = isOwnerUser(session?.user);
+          updateAdminModeUI();
+        });
+        authSubscription = authListener.subscription;
         const { error } = await sbClient.from("workers").select("id", { head: true, count: "exact" });
         if (error) {
           sbConnected = false;
@@ -1932,6 +2056,10 @@ alter publication supabase_realtime add table public.workers, public.groups, pub
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
+    function isOwnerUser(user) {
+      return user?.app_metadata?.role === "admin";
+    }
+
     function updateAdminModeUI() {
       document.getElementById("adminModeState").textContent = isAdminMode ? "مفعّل 🟢" : "إيقاف";
       document.getElementById("adminModeLabel").textContent = isAdminMode ? "🔒 تسجيل خروج صاحب المشروع" : "🔐 دخول صاحب المشروع";
@@ -1958,8 +2086,13 @@ alter publication supabase_realtime add table public.workers, public.groups, pub
         updateAdminModeUI();
         return;
       }
-      const { data } = await sbClient.auth.getSession();
-      isAdminMode = !!data?.session;
+      const { data, error } = await sbClient.auth.getSession();
+      if (error) {
+        isAdminMode = false;
+        showToast("تعذر التحقق من جلسة المدير: " + error.message);
+      } else {
+        isAdminMode = isOwnerUser(data?.session?.user);
+      }
       updateAdminModeUI();
     }
 
@@ -1970,6 +2103,11 @@ alter publication supabase_realtime add table public.workers, public.groups, pub
       if (!email || !password) return showToast("أدخل البريد الإلكتروني وكلمة المرور");
       const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
       if (error || !data?.session) return showToast("بيانات الدخول غير صحيحة أو الحساب غير مفعل");
+      if (!isOwnerUser(data.session.user)) {
+        document.getElementById("ownerLoginPassword").value = "";
+        await sbClient.auth.signOut();
+        return showToast("هذا الحساب لا يملك صلاحية مدير الموقع");
+      }
       isAdminMode = true;
       document.getElementById("ownerLoginPassword").value = "";
       closeModal("ownerLoginModal");
@@ -1996,6 +2134,7 @@ alter publication supabase_realtime add table public.workers, public.groups, pub
       });
     }
     async function adminDeleteWorker(id) {
+      if (!isAdminMode) return showToast("دخول صاحب المشروع مطلوب");
       if (sbConnected) {
         const { error } = await sbClient.from("workers").delete().eq("id", id);
         if (error) return showToast("خطأ حذف (تأكد من جلسة التحقق): " + error.message);
@@ -2006,6 +2145,31 @@ alter publication supabase_realtime add table public.workers, public.groups, pub
       renderAdminWorkersTable();
       showToast("تم حذف المسجّل");
     }
+    document.getElementById("deleteDemoWorkersBtn").addEventListener("click", async () => {
+      if (!isAdminMode) return showToast("دخول صاحب المشروع مطلوب");
+      if (!sbConnected) return showToast("اتصل بقاعدة Supabase قبل حذف السجلات");
+      const { data: records, count, error: countError } = await sbClient
+        .from("workers")
+        .select("id", { count: "exact" })
+        .order("id", { ascending: true });
+      if (countError) return showToast("تعذر التحقق من عدد السجلات: " + countError.message);
+      if (count !== 88) return showToast(`لم يتم الحذف: العدد الحالي ${count ?? "غير معروف"} وليس 88`);
+      if (records?.length !== 88) return showToast("لم يتم الحذف: تعذر تحديد السجلات الثمانية والثمانين بدقة");
+      if (!window.confirm("سيتم حذف جميع سجلات المهنيين الـ88 نهائياً. هل تريد المتابعة؟")) return;
+      const workerIds = records.map(record => record.id);
+      const { data, error } = await sbClient.from("workers").delete().in("id", workerIds).select("id");
+      if (error) return showToast("فشل حذف السجلات: " + error.message);
+      if (data?.length !== 88) {
+        await fetchWorkersAll();
+        renderAdminWorkersTable();
+        return showToast(`تعذر تأكيد حذف 88 سجلاً (حُذف ${data?.length ?? 0}). راجع صلاحيات المدير.`);
+      }
+      const deletedIds = new Set(data.map(worker => worker.id));
+      workersCache = workersCache.filter(worker => !deletedIds.has(worker.id));
+      refreshCounters();
+      renderAdminWorkersTable();
+      showToast("تم حذف السجلات التجريبية الـ88");
+    });
 
     document.getElementById("adminGroupsBtn").addEventListener("click", () => { closeDrawer(); renderAdminGroupsTable(); openModal("adminGroupsModal"); });
     function renderAdminGroupsTable() {
@@ -2127,6 +2291,8 @@ alter publication supabase_realtime add table public.workers, public.groups, pub
       navigator.clipboard.writeText(SQL_SETUP_SCRIPT).then(() => showToast("تم نسخ كود SQL الكامل"));
     });
 
+    const savedTheme = localStorage.getItem("alshamel_theme");
+    setTheme(savedTheme === "dark" ? "dark" : "light");
     initSelects();
     updateAdminModeUI();
     connectAndSyncSupabase().finally(checkOwnerSession);
